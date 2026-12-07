@@ -1,0 +1,13 @@
+# Real runs only. Install in Colab or on the Pi 5, not needed for the demo. Versions: CHECK on first install.
+torch>=2.2
+transformers>=4.40
+datasets>=2.18
+accelerate>=0.28
+coqui-tts>=0.28        # maintained fork of Coqui TTS (idiap/coqui-ai-TTS), loads the released BibleTTS voice
+onnx>=1.15
+onnxruntime>=1.17
+sherpa-onnx>=1.10      # nano-twi
+soundfile>=0.12        # reads the corpus FLAC files
+psutil>=5.9
+gpiozero>=2.0          # Pi buttons (on the Pi only)
+pymcd>=0.2           # MCD for the rebuild check (Kominek-style, dtw mode). CHECK

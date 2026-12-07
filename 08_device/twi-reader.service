@@ -1,0 +1,15 @@
+# systemd unit: start the reader at power-on (Appendix B, services that start at power-on)
+# Install: sudo cp 08_device/twi-reader.service /etc/systemd/system/ && sudo systemctl enable --now twi-reader
+# CHECK: user name, repository path and --voice (median seed) on your Pi
+[Unit]
+Description=Group 14 offline Twi reader
+After=sound.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/group14-twi-school-tts
+ExecStart=/home/pi/group14-twi-school-tts/.venv/bin/python 08_device/reader_app.py --voice MAIN_school140_int8_t33 --phase beta
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

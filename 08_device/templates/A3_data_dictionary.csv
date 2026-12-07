@@ -1,0 +1,27 @@
+log_file,column,type,unit,meaning,personal_data
+device.csv,system,text,,Voice name from config.voices,no
+device.csv,precision,text,,fp32 or int8,no
+device.csv,threads,integer,,CPU threads given to the voice,no
+device.csv,sentence_id,text,,School test sentence,no
+device.csv,rep,integer,,Run number for this sentence,no
+device.csv,warmup,0 or 1,,"1 for warm-up runs, never used in tables",no
+device.csv,audio_sec,number,s,Length of the audio made,no
+device.csv,latency_sec,number,s,Time to make the audio,no
+device.csv,rtf,number,,latency_sec divided by audio_sec,no
+device.csv,peak_mem_mb,number,MB,Peak memory of the process,no
+device.csv,soc_temp_c,number,C,SoC temperature after the run,no
+device.csv,throttled,text,,"vcgencmd get_throttled value, 0x0 means no throttling",no
+device.csv,phase,text,,"alpha, beta or measure. Only measure reaches results",no
+health_<phase>.csv,time,date-time,,Sample time,no
+health_<phase>.csv,soc_temp_c,number,C,SoC temperature,no
+health_<phase>.csv,throttled,text,,vcgencmd get_throttled value,no
+health_<phase>.csv,load1,number,,One-minute load average,no
+health_<phase>.csv,mem_used_mb,number,MB,Memory in use,no
+health_<phase>.csv,phase,text,,Phase tag,no
+reader_<phase>.csv,time,date-time,,Press time,no
+reader_<phase>.csv,button,text,,next or repeat,no
+reader_<phase>.csv,clip,text,,Clip file name,no
+reader_<phase>.csv,response_sec,number,s,Press until playback started,no
+reader_<phase>.csv,phase,text,,Phase tag,no
+versions_<phase>.csv,"item, value",text,,"Board, OS, kernel, Python, packages, git commit, model SHA-256",no
+energy_log.csv,energy_mwh,number,mWh,Read by hand from the inline USB-C meter,no

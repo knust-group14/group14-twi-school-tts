@@ -1,0 +1,22 @@
+item_id,section,panel,shown_text,response_format,options,export_column,required,analysis_use
+SU1,sign-up sheet,both,First name or the name you would like us to use,free text,,"none (sign-up sheet only, never joined to answers, deleted after the field window)",yes,scheduling and quotas only
+SU2,sign-up sheet,both,"Phone number or email, used only to arrange your session",free text,,"none (sign-up sheet only, never joined to answers, deleted after the field window)",yes,scheduling and quotas only
+SU3,sign-up sheet,both,Preferred day and time,single choice,slots set by the team,"none (sign-up sheet only, never joined to answers, deleted after the field window)",yes,scheduling and quotas only
+SU4,sign-up sheet,both,I am 18 years or older,yes or no,Yes / No,"none (sign-up sheet only, never joined to answers, deleted after the field window)",yes,scheduling and quotas only
+SU5,sign-up sheet,both,Asante Twi is my first language,yes or no,Yes / No,"none (sign-up sheet only, never joined to answers, deleted after the field window)",yes,scheduling and quotas only
+SU6,sign-up sheet,both,I read Twi,yes or no,Yes / No,"none (sign-up sheet only, never joined to answers, deleted after the field window)",yes,scheduling and quotas only
+SU7,sign-up sheet,both,Gender (for balancing the panels),single choice,Woman / Man / Prefer not to say,"none (sign-up sheet only, never joined to answers, deleted after the field window)",yes,scheduling and quotas only
+SU8,sign-up sheet,both,Region where you grew up (for balancing the panels),single choice,"Ashanti / Bono, Bono East or Ahafo / Eastern / Another region of Ghana / Outside Ghana / Prefer not to say","none (sign-up sheet only, never joined to answers, deleted after the field window)",yes,scheduling and quotas only
+C1,consent,both,"I am 18 years or older, I speak Asante Twi as a first language, I read Twi, and I can listen comfortably through headphones.",tick box,ticked = yes,consent1,yes,rule 0: row kept only if consent1 to consent5 are yes
+C2,consent,both,"I have read the information above, or had it explained to me, and I understand what the session involves.",tick box,ticked = yes,consent2,yes,rule 0: row kept only if consent1 to consent5 are yes
+C3,consent,both,I understand that taking part is voluntary and that I may stop at any time before the last screen without giving a reason.,tick box,ticked = yes,consent3,yes,rule 0: row kept only if consent1 to consent5 are yes
+C4,consent,both,"I understand that my answers are saved without my name, that they cannot be removed after I finish, and that results are reported only as summaries.",tick box,ticked = yes,consent4,yes,rule 0: row kept only if consent1 to consent5 are yes
+C5,consent,both,I agree to take part in this listening session.,tick box,ticked = yes,consent5,yes,rule 0: row kept only if consent1 to consent5 are yes
+C6,consent,both,Optional: I agree that my anonymous answers may be shared with approved researchers through a controlled-access research data archive. I can take part if I leave this box empty.,tick box,ticked = yes / empty = no,share6,no,"sharing flag only, never removes a row"
+AGE,about you,both,Age band,single choice,18-24 / 25-34 / 35-49 / 50 or older / Prefer not to say,age_band,yes (Prefer not to say allowed),describes the sample
+GENDER,about you,both,Gender,single choice,Woman / Man / Prefer not to say,gender_band,yes (Prefer not to say allowed),describes the sample
+REGION,about you,both,Region where you grew up,single choice,"Ashanti / Bono, Bono East or Ahafo / Eastern / Another region of Ghana / Outside Ghana / Prefer not to say",region_band,yes (Prefer not to say allowed),describes the sample
+TWI_READING,about you,both,How often do you read Twi?,single choice,Daily / Weekly / Monthly / Rarely / Prefer not to say,twi_reading_band,yes (Prefer not to say allowed),describes the sample
+D1,dictation,D,"Press Play and listen. You may play the clip twice at most. Type exactly what you heard, then press Next.","free text with ɛ and ɔ buttons, at most 2 plays",,typed_text and plays,"no (blank allowed, scores as all characters missing)","listener CER, primary outcome"
+M1,rating,M,How would you rate the quality of the speech you just heard?,"single choice, ITU-T P.800 absolute category rating",5 Excellent / 4 Good / 3 Fair / 2 Poor / 1 Bad,score,yes,"MOS, family A"
+M2,attention,M,"This is a check clip. For this clip, please choose 1, Bad. (spoken in the clip)",single choice,correct answer: 1 Bad,score (item_type attention),yes,screening: listener excluded if not 1

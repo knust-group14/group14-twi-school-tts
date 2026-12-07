@@ -1,0 +1,21 @@
+# Never push private or third-party data, keys or caches
+00_admin/*
+!00_admin/.gitkeep
+02_data/raw/*
+02_data/recordings/*
+02_data/listening/*
+02_data/interim/*
+02_data/processed/*
+!02_data/**/.gitkeep
+*.wav
+*.flac
+*.pth
+*.onnx
+*.safetensors
+models/
+.env
+*.key
+secrets*
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/

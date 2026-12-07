@@ -1,0 +1,6 @@
+# Core: enough for the demo, the scorer, the statistics, tables and figures (CPU only)
+numpy>=1.26
+scipy>=1.11
+pyyaml>=6.0
+matplotlib>=3.8
+pytest>=8.0

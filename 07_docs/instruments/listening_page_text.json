@@ -1,0 +1,59 @@
+{
+ "version": "1.0 draft, 30 November 2026",
+ "title": "Listening study: Asante Twi computer voices reading school sentences",
+ "information_head": "Information for listeners. Please read this page before you decide.",
+ "information": [
+  {"id": "who", "head": "Who we are", "text": "We are Group 14, a team of students in the Department of Computer Science at Kwame Nkrumah University of Science and Technology (KNUST), Kumasi. Our supervisor is Dr Eric Opoku Osei."},
+  {"id": "about", "head": "What the study is about", "text": "Computer voices can now read Asante Twi text aloud. Most of them learned from Bible readings. We want to find out how well they read the kind of sentences used in schools, and whether a small set of school sentences makes them easier to understand."},
+  {"id": "what", "head": "What you will do", "text": "You will listen to short clips through headphones on this laptop. The first 5 clips are practice and are not scored. Your task is described in the next paragraph. We are testing the voices, not you."},
+  {"id": "time", "head": "How long it takes", "text": "About 20 minutes. You may pause between clips."},
+  {"id": "who_can", "head": "Who can take part", "text": "Adults aged 18 or older who speak Asante Twi as a first language, read Twi and can listen comfortably through headphones. Please do not take part if you have taken part in this study before or if you recorded sentences for it."},
+  {"id": "risks", "head": "Possible discomfort", "text": "The risks are small. Some clips may sound unclear, and listening for 20 minutes can be tiring. Tell the research assistant at once if the sound is too loud or uncomfortable."},
+  {"id": "benefits", "head": "Benefits", "text": "There is no direct benefit to you. Your answers will help build better Twi reading tools for learners. (CHECK: state the token of thanks approved by HuSSREC, or write: You will not be paid for taking part.)"},
+  {"id": "choice", "head": "Taking part is your choice", "text": "You may stop at any time without giving a reason by closing this page. Nothing is saved unless you reach the last screen. Taking part, or not taking part, has no effect on your marks, grades or any service at KNUST."},
+  {"id": "privacy", "head": "Your answers and your privacy", "text": "This page does not ask for your name, student or staff number, phone number or email. Your answers are saved on this laptop under a code such as D07, then moved to encrypted storage approved by KNUST and deleted from the laptop. Because your answers are never linked to your name, they cannot be removed after you finish. Results are reported only as summaries, never by person. Your answers are never sent to any artificial intelligence service. The study follows Ghana's Data Protection Act, 2012 (Act 843)."},
+  {"id": "keep", "head": "How long we keep your answers", "text": "We keep the answers for (CHECK: period set by KNUST records policy) after the study ends, then delete them. If you tick box 6, your anonymous answers may also be kept in a controlled-access research data archive."},
+  {"id": "ethics", "head": "Ethics approval", "text": "This study has been reviewed by the KNUST Humanities and Social Sciences Research Ethics Committee (HuSSREC), reference (CHECK: HuSSREC reference)."},
+  {"id": "questions", "head": "Questions", "text": "Ask the research assistant now. You may also contact the supervisor, Dr Eric Opoku Osei, Department of Computer Science, KNUST (CHECK: supervisor email). For questions about your rights as a participant, contact HuSSREC (CHECK: HuSSREC contact)."}
+ ],
+ "task_after": "what",
+ "task": {
+  "D": {"head": "Your task (typing)", "text": "After the practice clips you will hear 20 short sentences. You may play each clip at most twice. Then type exactly what you heard, in Twi, using the ɛ and ɔ buttons where you need them. If you are not sure, type your best guess."},
+  "M": {"head": "Your task (rating)", "text": "After the practice clips you will hear 52 short clips. After each clip, rate the quality of the speech from 5 (Excellent) to 1 (Bad). Some clips may play more than once. Two clips give you a spoken instruction. Please follow it."}
+ },
+ "consent_head": "Consent. Please tick boxes 1 to 5 to take part. Box 6 is optional.",
+ "consent": [
+  "I am 18 years or older, I speak Asante Twi as a first language, I read Twi, and I can listen comfortably through headphones.",
+  "I have read the information above, or had it explained to me, and I understand what the session involves.",
+  "I understand that taking part is voluntary and that I may stop at any time before the last screen without giving a reason.",
+  "I understand that my answers are saved without my name, that they cannot be removed after I finish, and that results are reported only as summaries.",
+  "I agree to take part in this listening session.",
+  "Optional: I agree that my anonymous answers may be shared with approved researchers through a controlled-access research data archive. I can take part if I leave this box empty."
+ ],
+ "bands_head": "About you. These answers describe the listeners as a group. Choose Prefer not to say if you wish.",
+ "bands": [
+  {"id": "age_band", "label": "Age band", "options": ["18-24", "25-34", "35-49", "50 or older", "Prefer not to say"]},
+  {"id": "gender_band", "label": "Gender", "options": ["Woman", "Man", "Prefer not to say"]},
+  {"id": "region_band", "label": "Region where you grew up", "options": ["Ashanti", "Bono, Bono East or Ahafo", "Eastern", "Another region of Ghana", "Outside Ghana", "Prefer not to say"]},
+  {"id": "twi_reading_band", "label": "How often do you read Twi?", "options": ["Daily", "Weekly", "Monthly", "Rarely", "Prefer not to say"]}
+ ],
+ "labels": {"practice": "Practice clip", "clip": "Clip", "of": "of"},
+ "buttons": {"begin": "Begin", "play": "Play", "next": "Next"},
+ "how_dictation": "Press Play and listen. You may play the clip twice at most. Type exactly what you heard, then press Next.",
+ "how_rating": "Press Play and listen to the whole clip. Choose one answer, then press Next.",
+ "rating_question": "How would you rate the quality of the speech you just heard?",
+ "scale": [
+  {"value": 5, "label": "Excellent"},
+  {"value": 4, "label": "Good"},
+  {"value": 3, "label": "Fair"},
+  {"value": 2, "label": "Poor"},
+  {"value": 1, "label": "Bad"}
+ ],
+ "messages": {
+  "consent_needed": "Boxes 1 to 5 are needed to take part. If you do not wish to take part, please close this page. Thank you.",
+  "play_first": "Please play the clip first.",
+  "choose_rating": "Please choose one answer."
+ },
+ "attention_prompt": "This is a check clip. For this clip, please choose 1, Bad.",
+ "thanks": "Thank you. Your answers have been saved on this laptop. Please tell the research assistant that you have finished."
+}

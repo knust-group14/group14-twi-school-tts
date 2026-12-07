@@ -1,0 +1,12 @@
+item,purpose,quantity,unit_price_ghs,supplier,date_received,serial_or_batch,condition_on_arrival,checked_by
+"Raspberry Pi 5, 4 GB",The device under test (RQ2),1,,,,,,
+Raspberry Pi Active Cooler,"Keeps the SoC below the throttle limits. Fit once, never remove",1,,,,,,
+"Raspberry Pi 27W USB-C Power Supply (5.1 V, 5 A, UK plug)",Full power and full USB current,1,,,,,,
+"microSD card, 64 GB, A2 rated","Operating system, testbed, models, logs",2 (one spare image),,,,,,
+"USB speaker, or USB sound card with a small powered speaker",Audio out. The Pi 5 has no 3.5 mm jack,1,,,,,,
+Momentary push buttons,Next and Repeat,2 (plus 2 spare),,,,,,
+Female-to-female jumper wires,Buttons to GPIO header,6,,,,,,
+Case with room for the Active Cooler,Protects the board in the beta room,1,,,,,,
+Inline USB-C power meter,Energy per sentence (energy_log),1,,,,,,
+"Surge-protected extension, or small UPS",Protects against power cuts and surges,1,,,,,,
+USB card reader,Imaging and backing up the microSD card on a laptop,1,,,,,,

@@ -1,0 +1,8 @@
+what_is_stored,where_on_device,personal_data,who_can_access,how_long,how_deleted
+Operating system and testbed code,microSD card,no,Group 14,Until the device is wiped,Re-image the card
+Public voices and the released BibleTTS voice,models/,no,Group 14,Until the device is wiped,"Delete models/, then re-image"
+Fine-tuned voices trained on the speaker (SPK01),models/,"yes: derived from the speaker's voice, covered by file 08 A5 and B2",Group 14 and the supervisor,Retention period in file 06 K14 (CHECK),"Delete the files, then re-image the card"
+Synthesised clips,02_data/interim/clips,no (machine speech of public sentences),Group 14,Until the device is wiped,Delete the folder
+"Device logs (device, health, reader, versions)",05_experiments/logs,no,Group 14,"Copied to the study folder, kept with the results",Delete after the copy is checked
+Speaker recordings,never on the Pi,yes,not applicable,not applicable,Never copy recordings to the Pi
+Listener answers,never on the Pi,"no names, but study data",not applicable,not applicable,Never copy listener data to the Pi

@@ -1,0 +1,10 @@
+req_id,requirement,test,pass_rule,phase,result,evidence_file,date,tested_by
+R1,Works fully offline,Wi-Fi off and Ethernet unplugged. Run 03_synthesise.py --limit 5 and 20 reader presses,No error and no network use,alpha,,,,
+R2,Speaks faster than real time,"05_device_cost.py, phase measure",Median RTF of the main model below device.rtf_limit (1.0) at the chosen precision and threads,measure,,,,
+R3,Fits in memory,"05_device_cost.py, phase measure",Peak memory below device.peak_memory_limit_mb (3500 MB),measure,,,,
+R4,Stays cool under load,30-minute soak with health_logger.py while 05_device_cost.py runs,Throttle flags 0x0 for the whole soak and SoC below 80 C,measure,,,,
+R5,Responds quickly,100 Next presses with reader_app.py,Median response_sec below 0.5 s (CHECK target with supervisor),beta,,,,
+R6,Starts by itself,"5 cold starts with twi-reader.service enabled, stopwatch from power-on to [ready]",Ready within 90 s every time,beta,,,,
+R7,Stores no personal data,Compare every log column with A3 and every stored item with A4,Nothing outside A3 and A4,beta,,,,
+R8,Survives power cuts,"Pull the plug 10 times while idle, then boot and run 10 presses",10 out of 10 boots and runs,beta,,,,
+R9,One press gives one action,100 presses on each button,"Log lines equal presses, no double counts",alpha,,,,

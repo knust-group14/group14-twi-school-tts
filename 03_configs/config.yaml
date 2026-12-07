@@ -1,0 +1,114 @@
+# One settings file for the whole study. No script hard-codes a setting.
+# Lines marked CHECK must be confirmed by the supervisor before the first real run.
+# Margins, test families and outcome rules are frozen before any real data exist (see 01_audit/falsification_log.md).
+
+project: group14-twi-school-tts
+mode: demo                # demo | real. Demo uses synthetic data and offline mocks, costs nothing.
+seed: 20261130            # master seed. Every random step derives its seed from this.
+phase: demo               # demo | alpha | beta | measure. Only rows whose phase is in results_phases reach tables.
+results_phases: [demo]    # real study: [measure]
+
+paths:
+  sentences: 02_data/text/sentences.csv
+  loanwords: 02_data/text/loanwords.csv
+  colossians: 02_data/interim/colossians_test.jsonl
+  clips_dir: 02_data/interim/clips
+  logs: 05_experiments/logs
+  tables: 06_results/tables
+  figures: 06_results/figures
+  ratings_raw: 02_data/listening/panel_m_export.csv
+  dictations_raw: 02_data/listening/panel_d_export.csv
+
+data:
+  openslr_url: https://www.openslr.org/resources/129/asante-twi.tgz
+  openslr_mirrors:
+    - https://openslr.trmal.net/resources/129/asante-twi.tgz
+    - https://openslr.elda.org/resources/129/asante-twi.tgz
+  keep_patterns: ["*.txt", "*/test/*"]    # stream the 15 GB archive and keep only these. CHECK layout on first run
+  test_book_hint: COL                      # Colossians
+  source_text_url: https://downloads.open.bible/text/at/twiONA20/twiONA20_SFM.zip   # full-spelling source text. Licence VERIFY
+
+sentence_set:
+  school: {train: 140, val: 20, test: 40, nested: [14, 35, 140]}
+  bible:  {train: 140, test: 40, book: Ezra}
+  min_speech_sec: 1.0
+  max_speech_sec: 14.0
+  length_match_tolerance: 0.10      # school and Bible pairs within 10% in characters
+  overlap_ngram: 5
+  overlap_max_share: 0.20           # max share of shared 5-grams between any two sentences in different sets. CHECK
+
+normalise:
+  variants: [full, stripped, respelled]
+
+voices:   # rung, backend, source, licence. Real backends run on the Pi 5 (and in Colab for checks)
+  L1_espeak:      {rung: L1,  backend: espeak,  source: "espeak-ng (generic voice)", licence: GPL-3.0, rated: false}
+  L2_human:       {rung: L2,  backend: human,   source: "speaker recordings", licence: "consent-bound", rated: true}
+  L2b_respell:    {rung: L2b, backend: hf_vits, source: facebook/mms-tts-aka, input_variant: respelled, licence: CC-BY-NC-4.0, rated: false}
+  L3_mms:         {rung: L3,  backend: hf_vits, source: facebook/mms-tts-aka, licence: CC-BY-NC-4.0, rated: false}
+  L4_bibletts:    {rung: L4,  backend: coqui,   source: "coqui v0.6.2_models tts_models--tw_asante--openbible--vits", input_variant: stripped, licence: CC-BY-SA-4.0, rated: true,
+                   url: "https://github.com/coqui-ai/TTS/releases/download/v0.6.2_models/tts_models--tw_asante--openbible--vits.zip",
+                   sha256: 09357d6fb963206b2d6e5612d22d424d746e679f00446999ebe2513590267949}
+  L5_matched:     {rung: L5,  backend: hf_vits, source: "MMS aka fine-tuned on 140 Ezra sentences", licence: CC-BY-NC-4.0, rated: true}
+  L6_simba:       {rung: L6,  backend: hf_vits, source: UBC-NLP/Simba-TTS-twi-asanti, licence: CC-BY-4.0, rated: true}
+  L6_nanotwi:     {rung: L6,  backend: sherpa,  source: "michsethowusu/nano-twi v1.0", licence: "MIT repo, model licences VERIFY", rated: true}
+  L6_stabletwi:   {rung: L6,  backend: piper,   source: GhanaNLP/stable-twi-tts, licence: CC-BY-NC-4.0, rated: false}
+  MAIN_school140: {rung: MAIN, backend: hf_vits, source: "MMS aka fine-tuned on 140 school sentences", licence: CC-BY-NC-4.0, rated: true}
+  MAIN_school35:  {rung: CURVE, backend: hf_vits, source: "MMS aka fine-tuned on 35 school sentences", licence: CC-BY-NC-4.0, rated: false}
+  MAIN_school14:  {rung: CURVE, backend: hf_vits, source: "MMS aka fine-tuned on 14 school sentences", licence: CC-BY-NC-4.0, rated: false}
+
+finetune:          # finetune-hf-vits on Colab Pro. CHECK all three after the first pilot run, then freeze
+  base: facebook/mms-tts-aka
+  learning_rate: 2.0e-5
+  max_steps: 2000
+  checkpoint_rule: lowest_validation_machine_cer
+  seeds: [11, 22, 33, 44, 55]
+
+asr:               # one pinned recogniser for machine CER. CHECK model ids and licences
+  primary: ghananlpcommunity/kasa42-asr
+  sensitivity: UBC-NLP/Simba-M
+  read_relative_to_human: true
+
+mcd:               # primary setting fixed before the rebuild check (T4). Real runs: pymcd dtw is primary, the numpy setting below is logged beside it. CHECK
+  sample_rate: 22050
+  n_fft: 1024
+  frame_shift_ms: 5.0
+  n_mels: 80
+  coef_start: 1    # c0 excluded
+  coef_end: 13
+  reported_value_db: 6.8
+  tolerance_db: 0.5          # CHECK
+  sensitivity: [{coef_start: 0, coef_end: 13}, {coef_start: 1, coef_end: 24}]
+
+listening:
+  panel_d: {listeners: 24, school_clips: 14, bible_clips: 6, school_systems: [L2_human, L5_matched, MAIN_school140], bible_systems: [L2_human, L5_matched]}
+  panel_m: {listeners: 24, school_clips: 36, bible_clips: 12, school_systems: [L2_human, L4_bibletts, L5_matched, MAIN_school140, L6_simba, L6_nanotwi],
+            bible_systems: [L2_human, L5_matched, MAIN_school140], attention_clips: 2, hidden_repeats: 2}
+  calibration_clips: 5
+  max_plays_dictation: 2
+  min_session_sec: 300       # faster sessions are flagged for review (speeding). CHECK after pilot
+
+statistics:
+  margin_cer_points: 5.0     # decision anchor: about one misheard word per 20-word sentence. CHECK, then freeze
+  margin_mos: 0.5            # decision anchor: half an absolute-category step. CHECK, then freeze
+  alpha: 0.05
+  tost_ci: 0.90
+  bootstrap_reps: 2000
+  demo_bootstrap_reps: 300
+  int8_margin_cer_points: 2.0   # INT8 ships only within +2 validation machine-CER points (TOST). CHECK
+  primary: {measure: listener_cer, a: L5_matched, b: MAIN_school140, side: school, test: paired_wilcoxon}
+  families:
+    A_mos: {measure: mos, side: school, main: MAIN_school140, versus: [L2_human, L4_bibletts, L5_matched, L6_simba, L6_nanotwi]}
+    B_listener_cer: {measure: listener_cer, side: school, main: MAIN_school140, versus: [L5_matched, L2_human]}
+    C_machine_cer: {measure: machine_cer, side: school, main: MAIN_school140,
+                    versus: [L1_espeak, L2b_respell, L3_mms, L4_bibletts, L5_matched, L6_simba, L6_nanotwi, L6_stabletwi]}
+
+device:
+  board: "Raspberry Pi 5 4 GB"
+  warmup_runs: 3
+  kept_runs: 5
+  precisions: [fp32, int8]
+  threads: [2, 4]
+  soak_minutes: 30
+  rtf_limit: 1.0
+  peak_memory_limit_mb: 3500
+  throttle_temp_c: 85
